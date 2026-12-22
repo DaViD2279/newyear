@@ -1,0 +1,674 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حكايتنا في سنة جديدة ❤️</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#210e25">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="حكايتنا">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Cairo', sans-serif;
+    color: white;
+    background: radial-gradient(circle at top, #54223e, #210e25 55%, #100914);
+    overflow-x: hidden;
+    text-align: center;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(white 1px, transparent 1px),
+      radial-gradient(#ffb6d0 1px, transparent 1px);
+    background-size: 75px 75px, 115px 115px;
+    opacity: .3;
+    animation: stars 20s linear infinite;
+}
+
+@keyframes stars {
+    to { transform: translateY(-75px); }
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 480px;
+    margin: 45px auto;
+    padding-bottom: 40px;
+}
+
+.card {
+    padding: 35px 23px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 27px;
+    background: rgba(255,255,255,.07);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 15px 60px rgba(0,0,0,.3);
+    margin-bottom: 22px;
+}
+
+.small-title {
+    color: #eeb4cb;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.signature {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    color: #f2b4cc;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+    opacity: .9;
+}
+
+h1 {
+    color: #ffb6d0;
+    font-size: 27px;
+    margin: 15px 0;
+}
+
+.heart {
+    font-size: 65px;
+    animation: heartbeat 1.4s infinite;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.17); }
+}
+
+p {
+    color: #f6e7ee;
+    font-size: 15px;
+    line-height: 2.2;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    direction: ltr;
+    margin: 25px 0;
+}
+
+.time {
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,182,208,.25);
+    border-radius: 13px;
+    padding: 12px 7px;
+    min-width: 65px;
+}
+
+.time strong {
+    display: block;
+    font-size: 23px;
+    color: #ffb6d0;
+}
+
+.time span {
+    font-size: 10px;
+    color: #e9bdcf;
+}
+
+button {
+    background: linear-gradient(135deg,#f36b98,#a83d70);
+    border: none;
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 13px 28px;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-top: 18px;
+    transition: .3s;
+}
+
+button:hover:not(:disabled) {
+    transform: scale(1.05);
+    box-shadow: 0 5px 25px #e85d8860;
+}
+
+button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.hidden {
+    display: none;
+}
+
+#lockedMessage {
+    margin-top: 20px;
+    padding: 18px;
+    background: rgba(255,182,208,.10);
+    border: 1px solid rgba(255,182,208,.3);
+    border-radius: 17px;
+    animation: appear .4s ease;
+}
+
+#lockedMessage .lock-heart {
+    font-size: 30px;
+}
+
+#lockedMessage p {
+    font-size: 14px;
+    line-height: 2;
+    color: #ffb6d0;
+    margin-top: 8px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.divider {
+    width: 65px;
+    height: 2px;
+    background: #e77ca3;
+    margin: 20px auto;
+    border-radius: 5px;
+}
+
+.message {
+    min-height: 100px;
+    font-size: 16px;
+    line-height: 2.3;
+    color: #fff0f5;
+}
+
+.wishes {
+    text-align: right;
+    margin-top: 20px;
+}
+
+.wish {
+    padding: 13px;
+    margin: 10px 0;
+    background: rgba(255,255,255,.06);
+    border-right: 3px solid #e77ca3;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.final {
+    font-size: 21px;
+    color: #ffb6d0;
+    font-weight: 800;
+    line-height: 2;
+}
+
+.final-signature {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #eeb4cb;
+    margin-top: 8px;
+}
+
+footer {
+    color: #bd8da4;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    z-index: 1;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.firework {
+    position: fixed;
+    z-index: 5;
+    pointer-events: none;
+    font-size: 28px;
+    animation: explode 1.8s ease-out forwards;
+}
+
+@keyframes explode {
+    0% {
+        transform: scale(.2);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(3) translateY(-100px);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+
+    <!-- الشاشة الأولى -->
+    <section class="card">
+
+        <div class="signature">
+            Made by David to Sara ❤️
+        </div>
+
+        <div class="small-title" dir="ltr">31 DECEMBER 2026</div>
+
+        <div class="heart">❤️</div>
+
+        <h1>قبل ما تبدأ سنة جديدة...</h1>
+
+        <p>
+            كان لازم أسيبلك رسالة صغيرة،
+            رسالة مش شبه أي رسالة تانية،
+            عشان في شخص يستاهل إن آخر لحظات السنة
+            تكون ليه.
+        </p>
+
+        <div class="divider"></div>
+
+        <p>باقي على بداية سنة 2027</p>
+
+        <div class="countdown" id="countdown">
+
+            <div class="time">
+                <strong id="days">00</strong>
+                <span>يوم</span>
+            </div>
+
+            <div class="time">
+                <strong id="hours">00</strong>
+                <span>ساعة</span>
+            </div>
+
+            <div class="time">
+                <strong id="minutes">00</strong>
+                <span>دقيقة</span>
+            </div>
+
+            <div class="time">
+                <strong id="seconds">00</strong>
+                <span>ثانية</span>
+            </div>
+
+        </div>
+
+        <p id="countText">لحظة ونبدأ سنة جديدة ❤️</p>
+
+        <button id="openButton"
+                onclick="openLetter()">
+            استني السنة الجديدة ❤️
+        </button>
+
+        <div id="lockedMessage" class="hidden">
+
+            <div class="lock-heart">❤️</div>
+
+            <p>
+                لسه السنة الجديدة ما بدأتش...
+                <br>
+                رسالتك محفوظة لحد السنة الجديدة ❤️
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- الرسالة -->
+    <section class="card hidden" id="letter">
+
+        <div class="small-title">A LETTER FOR YOU</div>
+
+        <h1>حاجة عايز أقولها ليكي...</h1>
+
+        <div class="divider"></div>
+
+        <div class="message" id="typing"></div>
+
+        <button onclick="showWishes()">
+            وفي حاجة كمان... ❤️
+        </button>
+
+    </section>
+
+    <!-- الأمنيات -->
+    <section class="card hidden" id="wishes">
+
+        <div class="heart">✨</div>
+
+        <h1>أمنياتي لينا في 2027</h1>
+
+        <div class="wishes">
+
+            <div class="wish">
+                ❤️ إننا نفضل سبب في سعادة بعض.
+            </div>
+
+            <div class="wish">
+                🌷 إن كل أيامك تكون مليانة راحة وفرحة.
+            </div>
+
+            <div class="wish">
+                ✨ إننا نحقق حاجات كتير حلوة ونصنع ذكريات أجمل.
+            </div>
+
+            <div class="wish">
+                💗 وإن السنة الجديدة تكون بداية لحاجات أحلى لينا.
+            </div>
+
+        </div>
+
+        <button onclick="showFinal()">
+            آخر حاجة ليكي ❤️
+        </button>
+
+    </section>
+
+    <!-- النهاية -->
+    <section class="card hidden" id="final">
+
+        <div class="heart">💗</div>
+
+        <div class="small-title">HAPPY NEW YEAR 2027</div>
+
+        <h1>سنة جديدة سعيدة يا حبيبتي</h1>
+
+        <div class="divider"></div>
+
+        <p class="final">
+            سنة جديدة بدأت...
+            <br>
+            وأجمل أمنية عندي إنك تكوني مبسوطة فيها.
+            <br><br>
+            شكرًا إنك جزء من حياتي،
+            وإن شاء الله اللي جاي يكون أجمل بكتير.
+            <br><br>
+            كل سنه وانتي بدايه السنه الجديده و معايا دايما و كل سنه 😍♥️
+            <br><br>
+            بحبك ❤️
+            <span class="final-signature">
+                من شخص يمكن بتحبيه.
+            </span>
+        </p>
+
+        <div class="divider"></div>
+
+        <p>من شخص بيتمنى يشوفك سعيدة دايمًا.</p>
+
+    </section>
+
+    <footer>
+        Made with love • 01.01.2027 ❤️
+    </footer>
+
+</div>
+
+<script>
+
+// موعد بداية السنة الجديدة
+// يعتمد على التوقيت المحلي للجهاز
+
+const targetDate = new Date(2027, 0, 1, 0, 0, 0);
+
+let letterOpened = false;
+
+
+// العد التنازلي
+function updateCountdown() {
+
+    const now = new Date();
+    const difference = targetDate - now;
+
+    const button = document.getElementById("openButton");
+
+    if (difference <= 0) {
+
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+
+        document.getElementById("countText").textContent =
+            "كل سنة وإنتي طيبة ❤️";
+
+        button.disabled = false;
+        button.textContent = "افتحي رسالتك ❤️";
+
+        return;
+    }
+
+    const days = Math.floor(difference / 86400000);
+
+    const hours = Math.floor(
+        (difference % 86400000) / 3600000
+    );
+
+    const minutes = Math.floor(
+        (difference % 3600000) / 60000
+    );
+
+    const seconds = Math.floor(
+        (difference % 60000) / 1000
+    );
+
+    document.getElementById("days").textContent = days;
+    document.getElementById("hours").textContent = hours;
+    document.getElementById("minutes").textContent = minutes;
+    document.getElementById("seconds").textContent = seconds;
+
+}
+
+updateCountdown();
+
+setInterval(updateCountdown, 250);
+
+
+// فتح الرسالة بعد بداية السنة فقط
+function openLetter() {
+
+    if (new Date() < targetDate) {
+
+        const locked = document.getElementById("lockedMessage");
+
+        locked.classList.remove("hidden");
+
+        locked.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+        return;
+    }
+
+    if (letterOpened) return;
+
+    letterOpened = true;
+
+    document.getElementById("letter").classList.remove("hidden");
+
+    document.getElementById("letter").scrollIntoView({
+        behavior: "smooth"
+    });
+
+    typeMessage();
+
+}
+
+
+// نص الرسالة
+const loveMessage =
+"عارفة؟ السنة دي كان فيها أيام كتير، لحظات حلوة ولحظات صعبة، لكن وسط كل التفاصيل دي أنا ممتن جدًا إنك موجودة في حياتي. يمكن مش بعرف أوصف كل اللي جوايا بالكلام، ويمكن ساعات الكلام ما يكفيش، بس حقيقي وجودك بيفرق معايا. بحب تفاصيلك الصغيرة، وبحب إن في شخص زيك أقدر أشاركه لحظات من يومي. مش عايز أقولك كلام كبير وخلاص، أنا بس عايزك تعرفي إنك غالية عندي، وإن وجودك من الحاجات اللي بتخليني أتمنى إن الأيام الجاية تكون أحلى.";
+
+
+// كتابة الرسالة تدريجيًا
+function typeMessage() {
+
+    const element = document.getElementById("typing");
+
+    let i = 0;
+
+    function write() {
+
+        if (i < loveMessage.length) {
+
+            element.textContent += loveMessage.charAt(i);
+
+            i++;
+
+            setTimeout(write, 45);
+        }
+
+    }
+
+    write();
+}
+
+
+// الأمنيات
+function showWishes() {
+
+    document.getElementById("wishes").classList.remove("hidden");
+
+    document.getElementById("wishes").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+// النهاية
+function showFinal() {
+
+    document.getElementById("final").classList.remove("hidden");
+
+    document.getElementById("final").scrollIntoView({
+        behavior: "smooth"
+    });
+
+    celebrate();
+
+}
+
+
+// القلوب المتحركة
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "floating";
+
+    heart.textContent = ["❤️", "💕", "♡", "✨"][
+        Math.floor(Math.random() * 4)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+    heart.style.animationDuration =
+        (6 + Math.random() * 7) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 13000);
+
+}
+
+setInterval(createHeart, 800);
+
+
+// الألعاب النارية
+function celebrate() {
+
+    for (let i = 0; i < 30; i++) {
+
+        setTimeout(() => {
+
+            const item = document.createElement("div");
+
+            item.className = "firework";
+
+            item.textContent = ["🎆", "✨", "💖", "🎇"][
+                Math.floor(Math.random() * 4)
+            ];
+
+            item.style.left = Math.random() * 100 + "vw";
+
+            item.style.top =
+                (15 + Math.random() * 65) + "vh";
+
+            document.body.appendChild(item);
+
+            setTimeout(() => item.remove(), 2000);
+
+        }, i * 100);
+
+    }
+
+}
+
+</script>
+
+
+<div id="installBar" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:20;background:#3a1836;border:1px solid #e77ca3;border-radius:18px;padding:14px;font-size:14px;line-height:1.9">
+  <div id="installHelp"></div>
+  <button id="installBtn" style="margin-top:0">اضغط لتثبيت التطبيق 📲</button>
+  <button id="installClose" style="margin-top:0;padding:13px 18px;background:transparent">لاحقًا</button>
+</div>
+<script>
+(function () {
+    const bar = document.getElementById("installBar");
+    const help = document.getElementById("installHelp");
+    let prompt = null;
+    if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) bar.hidden = true, bar.style.display = "none";
+    addEventListener("beforeinstallprompt", e => { e.preventDefault(); prompt = e; });
+    addEventListener("appinstalled", () => bar.style.display = "none");
+    document.getElementById("installClose").onclick = () => bar.style.display = "none";
+    document.getElementById("installBtn").onclick = () => {
+        if (prompt) { prompt.prompt(); prompt = null; return; }
+        help.textContent = /iphone|ipad|ipod/i.test(navigator.userAgent)
+            ? "افتحي اللينك في Safari، ودوسي زرار المشاركة، واختاري Add to Home Screen"
+            : "افتحي اللينك في Chrome، ودوسي ⋮ واختاري Add to Home screen أو Install app";
+    };
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+})();
+</script>
+</body>
+</html>
